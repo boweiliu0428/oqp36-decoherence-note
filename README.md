@@ -12,6 +12,10 @@ The note gives a two-binary-experiment example for which every one-copy event ha
 
 Run `python3 check_example.py` with Python 3.10 or later. It uses the standard library, represents each entry of the scaled matrix by two integers, and checks all 65,536 two-copy events. For the separate seeded numerical test, run `python3 check_random.py` with NumPy and SciPy installed.
 
-The finite statement to formalize for this example is that every two-copy event has weight at least −3/2, with equality for the eight histories of even total bit parity. The final section of the PDF gives a proof by four independent blocks.
+## Lean verification of the two-copy minimum
+
+Every two-copy event has weight at least −3/2. The event consisting of the eight histories of even total bit parity attains this bound. The Lean theorem `OQP36.twoCopyWeight_minimum` proves the minimum for the Kronecker square of the complex matrix in the note. [Lean proof](OQP36/TwoCopy.lean)
+
+The proof uses Lean 4.36.0 and mathlib v4.36.0. From a Lake workspace with these dependencies installed, run `lake env lean /path/to/oqp36-decoherence-note/OQP36/TwoCopy.lean` to check the file.
 
 AI tools assisted with drafting and computational checks.
